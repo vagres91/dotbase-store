@@ -44,7 +44,7 @@
         "#2b2f3d",
         "#0a0b0f"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -67,7 +67,7 @@
         "#3998d8",
         "#1b4f74"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -92,7 +92,7 @@
         "#ff6341",
         "#873221"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -117,7 +117,7 @@
         "#9153f1",
         "#4b2982"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -142,7 +142,7 @@
         "#25c3e7",
         "#0f677c"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -167,7 +167,7 @@
         "#656fef",
         "#333881"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -192,7 +192,7 @@
         "#632abc",
         "#321364"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -217,7 +217,7 @@
         "#da2937",
         "#73121c"
       ],
-      "version": "3.5.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
@@ -236,20 +236,22 @@
       "id": "pdev",
       "name": "Pdev",
       "category": "productivity",
-      "description": "A toolbox for PDF, Word and Excel files.",
+      "description": "PDF, Word and Excel tools: merge, split, organize pages, convert, read documents and sheets.",
       "icon": "icons/pdev.svg",
       "gradient": [
         "#f3b429",
         "#805e14"
       ],
-      "version": "0.1.0",
+      "version": "3.6.0",
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/pdev",
-          "asset_pattern": "*pdev*_amd64.deb",
-          "package": "pdev",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dot-base",
           "launch": [
+            "dotbase",
+            "--app",
             "pdev"
           ]
         }
