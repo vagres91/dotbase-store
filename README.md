@@ -45,7 +45,7 @@ Doğrulama: `tools/add-app --validate` (yalnızca dosya), `tools/add-app --valid
   "version": "3.5.0",
   "platforms": {
     "linux": { "type": "deb", "repo": "vagres91/Dotbase", "asset_pattern": "DotBase_*_amd64.deb",
-               "package": "dotbase", "launch": ["dotbase", "--app", "music"] },
+               "package": "dot-base", "launch": ["dotbase", "--app", "music"] },
     "tv":    { "type": "wgt", "repo": "vagres91/dbmusic-tv", "asset_pattern": "DBMusic*.wgt",
                "tizen_id": "DBMusicTV1.DBMusic" }
   }
