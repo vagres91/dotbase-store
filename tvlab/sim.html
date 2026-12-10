@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TV Lab</title>
+<style>
+  :root { --bg: #0a0b0f; --panel: #14161e; --line: #232734; --text: #ecedf2; --muted: #8a8fa0; --acc: #e2449a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px 'DM Sans', system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .top { display: flex; gap: 8px; align-items: center; padding: 12px 0; }
+  .top b { font-size: 17px; margin-right: 10px; } .top b span { color: var(--acc); }
+  .tab { padding: 6px 14px; border-radius: 9px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); cursor: pointer; font-weight: 600; }
+  .tab.on { background: var(--acc); color: #fff; border-color: transparent; }
+  .wrap { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0; }
+  .screen { width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; border-radius: 8px; box-shadow: 0 30px 80px -30px #000, 0 0 0 1px #2a2d3a; }
+  .frame { position: relative; }
+  .screen iframe { width: 1920px; height: 1080px; border: 0; display: block; background: #000; }
+  .keys { padding: 10px 0 14px; color: var(--muted); font-size: 12.5px; }
+  .keys kbd { font: 600 11.5px system-ui; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin: 0 2px; }
+  .keys span { margin: 0 8px; }
+</style>
+</head>
+<body>
+  <div class="top"><b>TV <span>Lab</span></b>
+    <div class="tab on" data-app="dbmusic">DB Music 2</div>
+    <div class="tab" data-app="dotkick">DotKick</div>
+    <div class="tab" id="reload">↻ Reload</div>
+  </div>
+  <div class="wrap"><div class="frame" id="frame"><div class="screen" id="screen"><iframe id="tv" src="/app/dbmusic/index.html"></iframe></div></div></div>
+  <div class="keys">
+    <span><kbd>← ↑ → ↓</kbd> move</span><span><kbd>Enter</kbd> OK</span><span><kbd>Esc</kbd> Back</span>
+    <span><kbd>Space</kbd> play / pause</span><span><kbd>F1</kbd>–<kbd>F4</kbd> red · green · yellow · blue</span>
+    <span><kbd>[</kbd> <kbd>]</kbd> −10 s / +10 s</span><span><kbd>,</kbd> <kbd>.</kbd> previous / next</span><span><kbd>PgUp</kbd> <kbd>PgDn</kbd> channel</span>
+    <span>Sample library: <kbd>127.0.0.1:8799</kbd> · <kbd>demo</kbd> / <kbd>demo</kbd></span>
+  </div>
+<script>
+  // The app sees the same key codes a Samsung remote sends.
+  var tv = document.getElementById('tv'), screenEl = document.getElementById('screen'), frame = document.getElementById('frame');
+  function fit() {
+    var s = Math.min((window.innerWidth - 40) / 1920, (window.innerHeight - 110) / 1080);
+    screenEl.style.transform = 'scale(' + s + ')';
+    frame.style.width = 1920 * s + 'px'; frame.style.height = 1080 * s + 'px';
+  }
+  window.addEventListener('resize', fit); fit();
+  var MAP = { Escape: 10009, ' ': 10252, F1: 403, F2: 404, F3: 405, F4: 406, PageUp: 427, PageDown: 428, '[': 412, ']': 417, ',': 10232, '.': 10233 };
+  function press(code) {
+    var doc = tv.contentDocument; if (!doc) return;
+    var e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+    Object.defineProperty(e, 'keyCode', { get: function () { return code; } });
+    Object.defineProperty(e, 'which', { get: function () { return code; } });
+    e.__lab = true;
+    (doc.activeElement || doc.body || doc).dispatchEvent(e);
+  }
+  tv.addEventListener('load', function () {
+    var w = tv.contentWindow;
+    w.addEventListener('keydown', function (e) {
+      if (e.__lab) return;
+      var editing = !!w.document.getElementById('kbd');   // typing into a field: letters pass through
+      if (editing && (e.key.length === 1 || e.key === 'Backspace')) return;
+      var code = MAP[e.key];
+      if (code) { e.stopImmediatePropagation(); e.preventDefault(); press(code); }
+    }, true);
+    tv.focus();
+  });
+  var PASS = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Enter: 13 };
+  document.addEventListener('keydown', function (e) { var c = MAP[e.key] || PASS[e.key]; if (c) { e.preventDefault(); press(c); } tv.focus(); });
+  document.querySelectorAll('.tab[data-app]').forEach(function (t) {
+    t.onclick = function () {
+      document.querySelectorAll('.tab[data-app]').forEach(function (x) { x.classList.toggle('on', x === t); });
+      tv.src = '/app/' + t.dataset.app + '/index.html';
+    };
+  });
+  document.getElementById('reload').onclick = function () { tv.contentWindow.location.reload(); };
+</script>
+</body>
+</html>

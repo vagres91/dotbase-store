@@ -9,27 +9,27 @@
     },
     {
       "id": "entertainment",
-      "name": "Eğlence",
+      "name": "Entertainment",
       "icon": "film"
     },
     {
       "id": "education",
-      "name": "Eğitim",
+      "name": "Education",
       "icon": "edu"
     },
     {
       "id": "science",
-      "name": "Bilim",
+      "name": "Science",
       "icon": "telescope"
     },
     {
       "id": "productivity",
-      "name": "Verimlilik",
+      "name": "Productivity",
       "icon": "briefcase"
     },
     {
       "id": "tv",
-      "name": "TV uygulamaları",
+      "name": "TV apps",
       "icon": "tv"
     }
   ],
@@ -38,7 +38,7 @@
       "id": "dotbase",
       "name": "DotBase",
       "category": "suite",
-      "description": "DotBase'in tamamı: Music, TV, Media, Edu, Star, Link, IPTV ve Store tek uygulamada.",
+      "description": "All of DotBase: Music, TV, Media, Edu, Star, Link, IPTV and Store in one app.",
       "icon": "icons/dotbase.svg",
       "gradient": [
         "#2b2f3d",
@@ -61,7 +61,7 @@
       "id": "edu",
       "name": "DotBase Edu",
       "category": "education",
-      "description": "Derslerin ve kursların: video notları, çalışma süresi, Pomodoro ve flashcard.",
+      "description": "Your courses and lessons: video notes, study time, Pomodoro and flashcards.",
       "icon": "icons/edu.svg",
       "gradient": [
         "#3998d8",
@@ -86,7 +86,7 @@
       "id": "music",
       "name": "DotBase Music",
       "category": "entertainment",
-      "description": "Yerel müzik kütüphanen: akıllı listeler, şarkı sözleri, mini oynatıcı.",
+      "description": "Your local music library: smart playlists, lyrics, mini player.",
       "icon": "icons/music.svg",
       "gradient": [
         "#ff6341",
@@ -111,7 +111,7 @@
       "id": "tv",
       "name": "DotBase TV",
       "category": "entertainment",
-      "description": "Filmlerin, dizilerin ve kayıtların: altyazı, sıradaki bölüm, TMDB afişleri.",
+      "description": "Your movies, series and recordings: subtitles, next episode, TMDB posters.",
       "icon": "icons/tv.svg",
       "gradient": [
         "#9153f1",
@@ -136,7 +136,7 @@
       "id": "media",
       "name": "DotBase Media",
       "category": "entertainment",
-      "description": "Fotoğrafların ve videoların: zaman çizelgesi, haritada yerler, kopya bulucu.",
+      "description": "Your photos and videos: timeline, places on a map, duplicate finder.",
       "icon": "icons/media.svg",
       "gradient": [
         "#25c3e7",
@@ -161,7 +161,7 @@
       "id": "star",
       "name": "DotBase Star",
       "category": "science",
-      "description": "Gökyüzü, yıldızlar, Ay ve Uluslararası Uzay İstasyonu geçişleri.",
+      "description": "The sky, the stars, the Moon and International Space Station passes.",
       "icon": "icons/star.svg",
       "gradient": [
         "#656fef",
@@ -186,7 +186,7 @@
       "id": "link",
       "name": "DotBase Link",
       "category": "productivity",
-      "description": "Kaydedilen web sayfaları, favoriler, gizli tarayıcı ve şifreli bölüm.",
+      "description": "Saved web pages, favorites, a private browser and an encrypted section.",
       "icon": "icons/link.svg",
       "gradient": [
         "#632abc",
@@ -211,7 +211,7 @@
       "id": "iptv",
       "name": "DotBase IPTV",
       "category": "entertainment",
-      "description": "M3U listelerinden canlı TV kanalları: favoriler, son izlenenler.",
+      "description": "Live TV channels from your M3U lists: favorites, recently watched.",
       "icon": "icons/iptv.svg",
       "gradient": [
         "#da2937",
@@ -236,7 +236,7 @@
       "id": "pdev",
       "name": "Pdev",
       "category": "productivity",
-      "description": "PDF, Word ve Excel dosyaları için araç kutusu.",
+      "description": "A toolbox for PDF, Word and Excel files.",
       "icon": "icons/pdev.svg",
       "gradient": [
         "#f3b429",
@@ -259,13 +259,13 @@
       "id": "dbmusic-tv",
       "name": "DB Music",
       "category": "tv",
-      "description": "Bilgisayardaki DotBase müzik kütüphaneni Samsung TV'de çalar (DotBase → Phone access).",
+      "description": "Your DotBase music and photos on a Samsung TV. Sign in with your DotBase profile; nothing is stored on the TV.",
       "icon": "icons/dbmusic-tv.svg",
       "gradient": [
         "#ff6341",
         "#552f94"
       ],
-      "version": "1.0.0",
+      "version": "2.0.0",
       "platforms": {
         "tv": {
           "type": "wgt",
@@ -279,7 +279,7 @@
       "id": "dotkick-tv",
       "name": "DotKick",
       "category": "tv",
-      "description": "Kick canlı yayınlarını Samsung TV'de izle; kumandayla gez, sohbeti aç.",
+      "description": "Kick live streams on a Samsung TV: browse with the remote, open the chat.",
       "icon": "icons/dotkick-tv.svg",
       "gradient": [
         "#1f8f3a",
