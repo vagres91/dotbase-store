@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="gdbmusictv" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ff6341"/><stop offset="1" stop-color="#552f94"/></linearGradient>
+    <radialGradient id="hdbmusictv" cx="0.28" cy="0.18" r="0.62"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#gdbmusictv)"/>
+  <rect width="256" height="256" rx="60" fill="url(#hdbmusictv)"/>
+  <g transform="translate(63.2 63.2) scale(5.4)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M8 21h8"/><path d="M11 14.2V8.3l5-1.1v5.6"/><circle cx="9.6" cy="14.2" r="1.6"/><circle cx="14.6" cy="12.8" r="1.6"/></g>
+</svg>

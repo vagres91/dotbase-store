@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="giptv" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#da2937"/><stop offset="1" stop-color="#73121c"/></linearGradient>
+    <radialGradient id="hiptv" cx="0.28" cy="0.18" r="0.62"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#giptv)"/>
+  <rect width="256" height="256" rx="60" fill="url(#hiptv)"/>
+  <g transform="translate(63.2 63.2) scale(5.4)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></g>
+</svg>

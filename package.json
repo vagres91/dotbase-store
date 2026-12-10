@@ -1,0 +1,11 @@
+{
+  "name": "dotbase-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DotBase Store registry: apps.json, icons and tools/add-app",
+  "scripts": {
+    "add-app": "python3 tools/add-app",
+    "validate": "python3 tools/add-app --validate",
+    "check": "python3 tools/add-app --validate --online"
+  }
+}

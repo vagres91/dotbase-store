@@ -1,0 +1,8 @@
+# Never commit secrets or local tooling
+*.env
+*secrets*
+.claude/
+node_modules/
+dist/
+*.zip
+__pycache__/

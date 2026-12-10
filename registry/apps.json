@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "name": "DotBase Store",
+  "categories": [
+    {
+      "id": "suite",
+      "name": "DotBase",
+      "icon": "layers"
+    },
+    {
+      "id": "entertainment",
+      "name": "Eğlence",
+      "icon": "film"
+    },
+    {
+      "id": "education",
+      "name": "Eğitim",
+      "icon": "edu"
+    },
+    {
+      "id": "science",
+      "name": "Bilim",
+      "icon": "telescope"
+    },
+    {
+      "id": "productivity",
+      "name": "Verimlilik",
+      "icon": "briefcase"
+    },
+    {
+      "id": "tv",
+      "name": "TV uygulamaları",
+      "icon": "tv"
+    }
+  ],
+  "apps": [
+    {
+      "id": "dotbase",
+      "name": "DotBase",
+      "category": "suite",
+      "description": "DotBase'in tamamı: Music, TV, Media, Edu, Star, Link, IPTV ve Store tek uygulamada.",
+      "icon": "icons/dotbase.svg",
+      "gradient": [
+        "#2b2f3d",
+        "#0a0b0f"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase"
+          ]
+        }
+      }
+    },
+    {
+      "id": "edu",
+      "name": "DotBase Edu",
+      "category": "education",
+      "description": "Derslerin ve kursların: video notları, çalışma süresi, Pomodoro ve flashcard.",
+      "icon": "icons/edu.svg",
+      "gradient": [
+        "#3998d8",
+        "#1b4f74"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "edu"
+          ]
+        }
+      }
+    },
+    {
+      "id": "music",
+      "name": "DotBase Music",
+      "category": "entertainment",
+      "description": "Yerel müzik kütüphanen: akıllı listeler, şarkı sözleri, mini oynatıcı.",
+      "icon": "icons/music.svg",
+      "gradient": [
+        "#ff6341",
+        "#873221"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "music"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tv",
+      "name": "DotBase TV",
+      "category": "entertainment",
+      "description": "Filmlerin, dizilerin ve kayıtların: altyazı, sıradaki bölüm, TMDB afişleri.",
+      "icon": "icons/tv.svg",
+      "gradient": [
+        "#9153f1",
+        "#4b2982"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "tv"
+          ]
+        }
+      }
+    },
+    {
+      "id": "media",
+      "name": "DotBase Media",
+      "category": "entertainment",
+      "description": "Fotoğrafların ve videoların: zaman çizelgesi, haritada yerler, kopya bulucu.",
+      "icon": "icons/media.svg",
+      "gradient": [
+        "#25c3e7",
+        "#0f677c"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "media"
+          ]
+        }
+      }
+    },
+    {
+      "id": "star",
+      "name": "DotBase Star",
+      "category": "science",
+      "description": "Gökyüzü, yıldızlar, Ay ve Uluslararası Uzay İstasyonu geçişleri.",
+      "icon": "icons/star.svg",
+      "gradient": [
+        "#656fef",
+        "#333881"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "star"
+          ]
+        }
+      }
+    },
+    {
+      "id": "link",
+      "name": "DotBase Link",
+      "category": "productivity",
+      "description": "Kaydedilen web sayfaları, favoriler, gizli tarayıcı ve şifreli bölüm.",
+      "icon": "icons/link.svg",
+      "gradient": [
+        "#632abc",
+        "#321364"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "link"
+          ]
+        }
+      }
+    },
+    {
+      "id": "iptv",
+      "name": "DotBase IPTV",
+      "category": "entertainment",
+      "description": "M3U listelerinden canlı TV kanalları: favoriler, son izlenenler.",
+      "icon": "icons/iptv.svg",
+      "gradient": [
+        "#da2937",
+        "#73121c"
+      ],
+      "version": "3.5.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_amd64.deb",
+          "package": "dotbase",
+          "launch": [
+            "dotbase",
+            "--app",
+            "iptv"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pdev",
+      "name": "Pdev",
+      "category": "productivity",
+      "description": "PDF, Word ve Excel dosyaları için araç kutusu.",
+      "icon": "icons/pdev.svg",
+      "gradient": [
+        "#f3b429",
+        "#805e14"
+      ],
+      "version": "0.1.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/pdev",
+          "asset_pattern": "*pdev*_amd64.deb",
+          "package": "pdev",
+          "launch": [
+            "pdev"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dbmusic-tv",
+      "name": "DB Music",
+      "category": "tv",
+      "description": "Bilgisayardaki DotBase müzik kütüphaneni Samsung TV'de çalar (DotBase → Phone access).",
+      "icon": "icons/dbmusic-tv.svg",
+      "gradient": [
+        "#ff6341",
+        "#552f94"
+      ],
+      "version": "1.0.0",
+      "platforms": {
+        "tv": {
+          "type": "wgt",
+          "repo": "vagres91/dbmusic-tv",
+          "asset_pattern": "DBMusic*.wgt",
+          "tizen_id": "DBMusicTV1.DBMusic"
+        }
+      }
+    },
+    {
+      "id": "dotkick-tv",
+      "name": "DotKick",
+      "category": "tv",
+      "description": "Kick canlı yayınlarını Samsung TV'de izle; kumandayla gez, sohbeti aç.",
+      "icon": "icons/dotkick-tv.svg",
+      "gradient": [
+        "#1f8f3a",
+        "#04130a"
+      ],
+      "version": "1.0.0",
+      "platforms": {
+        "tv": {
+          "type": "wgt",
+          "repo": "vagres91/dotkick-tv",
+          "asset_pattern": "DotKick*.wgt",
+          "tizen_id": "DotKickTV1.DotKick"
+        }
+      }
+    }
+  ]
+}

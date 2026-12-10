@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="gmusic" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ff6341"/><stop offset="1" stop-color="#873221"/></linearGradient>
+    <radialGradient id="hmusic" cx="0.28" cy="0.18" r="0.62"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#gmusic)"/>
+  <rect width="256" height="256" rx="60" fill="url(#hmusic)"/>
+  <g transform="translate(63.2 63.2) scale(5.4)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g>
+</svg>
