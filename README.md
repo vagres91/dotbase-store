@@ -1,68 +1,35 @@
-# DotBase Store — registry
+# DotBase Store
 
-DotBase Store'un uygulama listesi. Mağaza (DotBase içindeki **Store** bölümü ya da `dotbase --app store`)
-bu depodaki `registry/apps.json` dosyasını okur, her uygulamanın dosyasını o uygulamanın GitHub deposundaki
-**son release**'ten indirir.
+The list of apps you see in DotBase's **Store** section.
 
+Open **Store** in DotBase, pick an app and press **Install**. Apps for your computer and for your Samsung TV are both here: DotBase and its sections, DB Music, DotKick and more. Each app downloads from its own latest GitHub release.
+
+## For developers
 ```
-registry/apps.json      uygulamalar (id, ad, kategori, açıklama, ikon, gradyan, sürüm, platformlar)
-registry/icons/*.svg    ikonlar
-tools/add-app           tek komutla uygulama ekler ve apps.json'ı doğrular
-tools/gen-icons.py      ilk ikonları DotBase kaynağından üretir
+registry/apps.json      the apps (id, name, category, description, icon, version, platforms)
+registry/icons/*.svg    app icons
+tools/add-app           adds an app and checks apps.json
+tools/gen-icons.py      makes the first icons from the DotBase source
 ```
 
-## Yeni uygulama eklemek
+Add an app:
 
 ```bash
-tools/add-app            # adı, kategoriyi, repoyu, platformu ve ikonu sorar
-git push                 # ya da: tools/add-app --push
+tools/add-app            # asks for name, category, repo, platform and icon
+git push                 # or: tools/add-app --push
 ```
 
-Mağaza kodu değişmez. Uygulamanın reposunda henüz release yoksa mağazada **Yakında** görünür;
-release'e `asset_pattern` ile eşleşen bir dosya (`.deb` / `.wgt`) yüklendiği anda **Kur** düğmesi açılır.
+If the app's repo has no release yet, the Store shows it as **Coming soon**. As soon as a release has a file matching `asset_pattern` (`.deb` or `.wgt`), the **Install** button appears.
 
-Soru sormadan:
+Check the list: `tools/add-app --validate` (file only) or `tools/add-app --validate --online` (also checks GitHub releases).
 
-```bash
-tools/add-app --name "Pdev" --category productivity --repo vagres91/pdev \
-  --platform linux --package pdev --icon ~/pdev.svg --yes
-tools/add-app --name "DB Music" --category tv --repo vagres91/dbmusic-tv \
-  --platform tv --tizen-folder ~/Documents/DBMusicTV --yes
-```
-
-Doğrulama: `tools/add-app --validate` (yalnızca dosya), `tools/add-app --validate --online` (GitHub release'leri de).
-
-## apps.json
-
-```json
-{
-  "id": "music",
-  "name": "DotBase Music",
-  "category": "entertainment",
-  "description": "…",
-  "icon": "icons/music.svg",
-  "gradient": ["#ff6341", "#873221"],
-  "version": "3.5.0",
-  "platforms": {
-    "linux": { "type": "deb", "repo": "vagres91/Dotbase", "asset_pattern": "DotBase_*_amd64.deb",
-               "package": "dot-base", "launch": ["dotbase", "--app", "music"] },
-    "tv":    { "type": "wgt", "repo": "vagres91/dbmusic-tv", "asset_pattern": "DBMusic*.wgt",
-               "tizen_id": "DBMusicTV1.DBMusic" }
-  }
-}
-```
-
-| Alan | Anlamı |
+| Field | Meaning |
 |---|---|
-| `platforms.linux` | `.deb`; `pkexec apt-get install` ile kurulur (şifre sorulur). `package` = deb paket adı, `launch` = "Aç" komutu (program o paketle kurulmuş olmalı). |
-| `platforms.tv` | `.wgt`; Samsung TV'ye Wi-Fi üzerinden `tizen install` / `sdb` ile kurulur. `tizen_id` = config.xml'deki `tizen:application id`. |
-| `asset_pattern` | Release dosyası deseni; `*` herhangi bir metin, `?` tek karakter. |
-| `version` | Release yokken gösterilen sürüm. Release varsa sürüm, etiketinden (`v3.5.0`) okunur. |
+| `platforms.linux` | A `.deb`, installed with `pkexec apt-get install`. `package` is the deb name, `launch` the "Open" command. |
+| `platforms.tv` | A `.wgt`, installed on the Samsung TV over Wi-Fi with `tizen install` / `sdb`. `tizen_id` is the app id in config.xml. |
+| `asset_pattern` | Release file pattern; `*` is any text, `?` one character. |
+| `version` | Shown when there is no release; otherwise read from the release tag (`v3.5.0`). |
 
-Aynı `package`'ı paylaşan uygulamalar (DotBase ve bölümleri) tek paket olarak kurulur/kaldırılır.
+Apps that share a `package` (DotBase and its sections) install and uninstall together.
 
-## Gizli (private) depolar
-
-Mağaza → **Ayarlar → GitHub erişimi**: isteğe bağlı token (yalnızca o bilgisayarda, yalnızca kullanıcının
-okuyabildiği bir dosyada saklanır). Token yoksa ve bilgisayarda `gh auth login` yapılmışsa onun girişi kullanılır.
-Token bu depoya asla yazılmaz.
+**Private repos:** Store → Settings → GitHub access takes an optional token, kept only on that computer. Without one, an existing `gh auth login` is used. The token is never written to this repo.
