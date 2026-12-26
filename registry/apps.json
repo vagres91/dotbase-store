@@ -296,6 +296,29 @@
           "tizen_id": "DotKickTV1.DotKick"
         }
       }
+    },
+    {
+      "id": "surf",
+      "name": "Surf",
+      "category": "productivity",
+      "description": "DotBase's own web browser: one slim side bar, the page gets the rest.",
+      "icon": "icons/surf.svg",
+      "gradient": [
+        "#22c58b",
+        "#0d5c40"
+      ],
+      "version": "0.1.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/db-surf",
+          "asset_pattern": "*_amd64.deb",
+          "package": "db-surf",
+          "launch": [
+            "db-surf"
+          ]
+        }
+      }
     }
   ]
 }
