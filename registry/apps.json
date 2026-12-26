@@ -307,7 +307,7 @@
         "#22c58b",
         "#0d5c40"
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "platforms": {
         "linux": {
           "type": "deb",
