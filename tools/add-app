@@ -16,9 +16,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry" / "apps.json"
 ICONS = ROOT / "registry" / "icons"
-TYPES = {"linux": "deb", "tv": "wgt"}
+TYPES = {"linux": "deb", "windows": "exe", "tv": "wgt"}
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+PROGRAM = re.compile(r"^[A-Za-z0-9_-]{1,60}$")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 PKG = re.compile(r"^[a-z0-9][a-z0-9+.-]*$")
 TIZEN = re.compile(r"^[A-Za-z0-9_]+\.[A-Za-z0-9_.]+$")
@@ -62,7 +63,7 @@ def validate(reg, online=False, token=None):
         for key, p in plats.items():
             w = f"{where}.platforms.{key}"
             if key not in TYPES:
-                errors.append(f"{w}: bilinmeyen platform (linux ya da tv)"); continue
+                errors.append(f"{w}: bilinmeyen platform (linux, windows ya da tv)"); continue
             if not isinstance(p, dict) or p.get("type") != TYPES[key]:
                 errors.append(f"{w}: type '{TYPES[key]}' olmalı"); continue
             if not REPO.match(str(p.get("repo", ""))):
@@ -77,6 +78,8 @@ def validate(reg, online=False, token=None):
                 launch = p.get("launch")
                 if not (isinstance(launch, list) and launch and all(isinstance(x, str) for x in launch)):
                     errors.append(f"{w}: launch bir liste olmalı, ör. [\"myapp\"]")
+            if key == "windows" and not PROGRAM.match(str(p.get("program", ""))):
+                errors.append(f"{w}: program (kurulacak .exe adı, ör. \"Surf\") eksik/hatalı")
             if key == "tv" and not TIZEN.match(str(p.get("tizen_id", ""))):
                 errors.append(f"{w}: tizen_id (config.xml'deki tizen:application id) eksik/hatalı")
     if online and not errors:
@@ -195,6 +198,11 @@ def build_platform(key, a, name, app_id):
         pattern = a.asset_pattern or (ask("  Release dosya deseni", f"*{pkg}*_amd64.deb") if not a.yes else f"*{pkg}*_amd64.deb")
         launch = a.launch.split() if a.launch else (ask("  Açma komutu", pkg).split() if not a.yes else [pkg])
         return {"type": "deb", "repo": repo, "asset_pattern": pattern, "package": pkg, "launch": launch}
+    if key == "windows":
+        base = re.sub(r"[^A-Za-z0-9]", "", name) or "App"
+        program = a.program or (ask("  Windows program adı", base, PROGRAM.match) if not a.yes else base)
+        pattern = a.asset_pattern or (ask("  Release dosya deseni", f"{program}_*_x64.exe") if not a.yes else f"{program}_*_x64.exe")
+        return {"type": "exe", "repo": repo, "asset_pattern": pattern, "program": program}
     tid = a.tizen_id or (tizen_id_from(a.tizen_folder) if a.tizen_folder else None)
     if not tid:
         tid = ask("  Tizen uygulama kimliği (config.xml → tizen:application id)", None, TIZEN.match)
@@ -208,7 +216,8 @@ def main():
     ap.add_argument("--validate", action="store_true", help="yalnızca doğrula")
     ap.add_argument("--online", action="store_true", help="GitHub'da son release'leri de kontrol et")
     ap.add_argument("--name"); ap.add_argument("--id"); ap.add_argument("--category"); ap.add_argument("--description")
-    ap.add_argument("--repo"); ap.add_argument("--platform", help="linux, tv ya da linux,tv")
+    ap.add_argument("--repo"); ap.add_argument("--platform", help="linux, windows, tv (virgülle birden çok)")
+    ap.add_argument("--program", help="Windows program adı, ör. Surf")
     ap.add_argument("--package"); ap.add_argument("--launch", help='ör. "myapp --flag"')
     ap.add_argument("--asset-pattern"); ap.add_argument("--tizen-id"); ap.add_argument("--tizen-folder", help="config.xml'in olduğu klasör")
     ap.add_argument("--icon", help=".svg/.png dosyası (yoksa harfli ikon üretilir)")
@@ -243,10 +252,10 @@ def main():
         cname = category.capitalize() if a.yes else ask(f"  Yeni kategori '{category}' görünen adı", category.capitalize())
         cats.append({"id": category, "name": cname, "icon": "layers"})
     description = a.description if a.description is not None else ("" if a.yes else ask("Kısa açıklama", ""))
-    platforms = a.platform or (ask("Platform (linux, tv, linux,tv)", "linux") if not a.yes else "linux")
+    platforms = a.platform or (ask("Platform (linux, windows, tv; virgülle birden çok)", "linux") if not a.yes else "linux")
     keys = [p.strip() for p in platforms.split(",") if p.strip()]
     if not keys or any(k not in TYPES for k in keys):
-        sys.exit("Platform linux ve/veya tv olmalı")
+        sys.exit("Platform linux, windows ve/veya tv olmalı")
     plats = {k: build_platform(k, a, name, app_id) for k in keys}
     if a.gradient:
         g = [c.strip() for c in a.gradient.split(",")]

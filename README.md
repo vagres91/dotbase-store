@@ -19,13 +19,14 @@ tools/add-app            # asks for name, category, repo, platform and icon
 git push                 # or: tools/add-app --push
 ```
 
-If the app's repo has no release yet, the Store shows it as **Coming soon**. As soon as a release has a file matching `asset_pattern` (`.deb` or `.wgt`), the **Install** button appears.
+If the app's repo has no release yet, the Store shows it as **Coming soon**. As soon as a release has a file matching `asset_pattern` (`.deb`, `.exe` or `.wgt`), the **Install** button appears.
 
 Check the list: `tools/add-app --validate` (file only) or `tools/add-app --validate --online` (also checks GitHub releases).
 
 | Field | Meaning |
 |---|---|
 | `platforms.linux` | A `.deb`, installed with `pkexec apt-get install`. `package` is the deb name, `launch` the "Open" command. |
+| `platforms.windows` | A single `.exe` that needs no installer (DotBase 4.0.5 and later). `program` is the name it is installed under. |
 | `platforms.tv` | A `.wgt`, installed on the Samsung TV over Wi-Fi with `tizen install` / `sdb`. `tizen_id` is the app id in config.xml. |
 | `asset_pattern` | Release file pattern; `*` is any text, `?` one character. |
 | `version` | Shown when there is no release; otherwise read from the release tag (`v3.5.0`). |
