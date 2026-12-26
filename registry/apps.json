@@ -48,7 +48,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -71,7 +71,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -96,7 +96,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -121,7 +121,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -146,7 +146,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -171,7 +171,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -196,7 +196,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -221,7 +221,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -246,7 +246,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/Dotbase",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "DotBase_*_amd64.deb",
           "package": "dot-base",
           "launch": [
@@ -311,7 +311,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/db-surf",
+          "repo": "vagres91/dotbase-store",
           "asset_pattern": "db-surf_*_amd64.deb",
           "package": "db-surf",
           "launch": [

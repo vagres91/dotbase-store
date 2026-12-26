@@ -2,7 +2,7 @@
 
 The list of apps you see in DotBase's **Store** section.
 
-Open **Store** in DotBase, pick an app and press **Install**. Apps for your computer and for your Samsung TV are both here: DotBase and its sections, DB Music, DotKick and more. Each app downloads from its own latest GitHub release.
+Open **Store** in DotBase, pick an app and press **Install**. Apps for your computer and for your Samsung TV are both here: DotBase and its sections, DB Music, DotKick and more. DotBase and Surf download from the latest [release](../../releases) here; other apps from the latest release of their own repo.
 
 ## For developers
 ```
@@ -28,7 +28,7 @@ Check the list: `tools/add-app --validate` (file only) or `tools/add-app --valid
 | `platforms.linux` | A `.deb`, installed with `pkexec apt-get install`. `package` is the deb name, `launch` the "Open" command. |
 | `platforms.tv` | A `.wgt`, installed on the Samsung TV over Wi-Fi with `tizen install` / `sdb`. `tizen_id` is the app id in config.xml. |
 | `asset_pattern` | Release file pattern; `*` is any text, `?` one character. |
-| `version` | Shown when there is no release; otherwise read from the release tag (`v3.5.0`). |
+| `version` | Shown when there is no release; otherwise read from the `.deb` name (`db-surf_0.2.0_amd64.deb`) or the release tag (`v3.5.0`). |
 
 Apps that share a `package` (DotBase and its sections) install and uninstall together.
 
