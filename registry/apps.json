@@ -311,7 +311,7 @@
       "platforms": {
         "linux": {
           "type": "deb",
-          "repo": "vagres91/surf-browser",
+          "repo": "vagres91/db-surf",
           "asset_pattern": "db-surf_*_amd64.deb",
           "package": "db-surf",
           "launch": [
@@ -320,7 +320,7 @@
         },
         "windows": {
           "type": "exe",
-          "repo": "vagres91/surf-browser",
+          "repo": "vagres91/db-surf",
           "asset_pattern": "Surf_*_x64.exe",
           "program": "Surf"
         }
