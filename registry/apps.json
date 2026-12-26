@@ -301,18 +301,18 @@
       "id": "surf",
       "name": "Surf",
       "category": "productivity",
-      "description": "DotBase's own web browser: one slim side bar, the page gets the rest.",
+      "description": "A small private browser in DotBase style: one bar on the left, ad and tracker blocking, private windows.",
       "icon": "icons/surf.svg",
       "gradient": [
         "#22c58b",
         "#0d5c40"
       ],
-      "version": "0.1.0",
+      "version": "0.1.2",
       "platforms": {
         "linux": {
           "type": "deb",
           "repo": "vagres91/db-surf",
-          "asset_pattern": "*_amd64.deb",
+          "asset_pattern": "db-surf_*_amd64.deb",
           "package": "db-surf",
           "launch": [
             "db-surf"
