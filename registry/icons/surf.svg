@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <linearGradient id="gsurf" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#22c58b"/><stop offset="1" stop-color="#0d5c40"/></linearGradient>
+    <linearGradient id="gsurf" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#1fb8d8"/><stop offset="1" stop-color="#0b4a6b"/></linearGradient>
     <radialGradient id="hsurf" cx="0.28" cy="0.18" r="0.62"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="256" height="256" rx="60" fill="url(#gsurf)"/>
