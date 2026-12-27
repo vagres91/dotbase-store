@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry" / "apps.json"
 ICONS = ROOT / "registry" / "icons"
 TYPES = {"linux": "deb", "windows": "exe", "tv": "wgt"}
+# Windows also takes "setup": a program with its own setup (Tauri's NSIS _x64-setup.exe, DotBase 4.6.1+).
+ALSO = {"windows": {"setup"}}
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 PROGRAM = re.compile(r"^[A-Za-z0-9_-]{1,60}$")
@@ -64,13 +66,13 @@ def validate(reg, online=False, token=None):
             w = f"{where}.platforms.{key}"
             if key not in TYPES:
                 errors.append(f"{w}: bilinmeyen platform (linux, windows ya da tv)"); continue
-            if not isinstance(p, dict) or p.get("type") != TYPES[key]:
+            if not isinstance(p, dict) or (p.get("type") != TYPES[key] and p.get("type") not in ALSO.get(key, ())):
                 errors.append(f"{w}: type '{TYPES[key]}' olmalı"); continue
             if not REPO.match(str(p.get("repo", ""))):
                 errors.append(f"{w}: repo 'kullanıcı/depo' biçiminde olmalı")
             if not p.get("asset_pattern"):
                 errors.append(f"{w}: asset_pattern eksik (ör. MyApp_*_amd64.deb)")
-            elif not p["asset_pattern"].lower().endswith("." + TYPES[key]):
+            elif not p["asset_pattern"].lower().endswith("." + ("exe" if p["type"] == "setup" else TYPES[key])):
                 warns.append(f"{w}: asset_pattern .{TYPES[key]} ile bitmiyor")
             if key == "linux":
                 if not PKG.match(str(p.get("package", ""))):

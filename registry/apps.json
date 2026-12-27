@@ -54,6 +54,12 @@
           "launch": [
             "dotbase"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -79,6 +85,12 @@
             "--app",
             "edu"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -104,6 +116,12 @@
             "--app",
             "music"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -129,6 +147,12 @@
             "--app",
             "tv"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -154,6 +178,12 @@
             "--app",
             "media"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -179,6 +209,12 @@
             "--app",
             "star"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -204,6 +240,12 @@
             "--app",
             "link"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -229,6 +271,12 @@
             "--app",
             "iptv"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },
@@ -254,6 +302,12 @@
             "--app",
             "pdev"
           ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Dotbase",
+          "asset_pattern": "DotBase_*_x64-setup.exe",
+          "program": "DotBase"
         }
       }
     },

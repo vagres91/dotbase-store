@@ -27,6 +27,7 @@ Check the list: `tools/add-app --validate` (file only) or `tools/add-app --valid
 |---|---|
 | `platforms.linux` | A `.deb`, installed with `pkexec apt-get install`. `package` is the deb name, `launch` the "Open" command. |
 | `platforms.windows` | A single `.exe` that needs no installer (DotBase 4.0.5 and later). `program` is the name it is installed under. |
+| `platforms.windows` with `"type": "setup"` | A program with its own setup (Tauri's `_x64-setup.exe`). The Store opens the setup and reads the installed version from Programs and Features; `program` is the name the setup uses there. Needs DotBase 4.6.1 or later. |
 | `platforms.tv` | A `.wgt`, installed on the Samsung TV over Wi-Fi with `tizen install` / `sdb`. `tizen_id` is the app id in config.xml. |
 | `asset_pattern` | Release file pattern; `*` is any text, `?` one character. |
 | `version` | Shown when there is no release; otherwise read from the release tag (`v3.5.0`). |
