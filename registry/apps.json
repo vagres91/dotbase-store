@@ -379,6 +379,35 @@
           "program": "Surf"
         }
       }
+    },
+    {
+      "id": "raven",
+      "name": "Raven",
+      "category": "productivity",
+      "description": "Reminders for your study week, on the computer and the iPhone.",
+      "icon": "icons/raven.svg",
+      "gradient": [
+        "#f07a7a",
+        "#8a3434"
+      ],
+      "version": "1.0.0",
+      "platforms": {
+        "linux": {
+          "type": "deb",
+          "repo": "vagres91/Raven",
+          "asset_pattern": "Raven_*_amd64.deb",
+          "package": "raven",
+          "launch": [
+            "raven"
+          ]
+        },
+        "windows": {
+          "type": "setup",
+          "repo": "vagres91/Raven",
+          "asset_pattern": "Raven_*_x64-setup.exe",
+          "program": "Raven"
+        }
+      }
     }
   ]
 }
